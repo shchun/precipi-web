@@ -45,7 +45,8 @@
     const attached=t<sep;
     if(t>=start){
       const f=r.frames[Math.min(r.frames.length-1,Math.floor((t-start)/.02))];
-      return {...f,phase:t>=start+r.duration?r.reason:'최종 접근 · 포획 제어',done:t>=start+r.duration,caught:r.caught,terminal:true};
+      const done=t>=start+r.duration;
+      return {...f,...(done&&r.caught?{vx:0,vy:0,thrust:0}:{}),phase:done?r.reason:'최종 접근 · 포획 제어',done,caught:r.caught,terminal:true};
     }
     if(attached) return {x:t*t*1.2,y:70000*(t/sep)**2,vy:140000*t/(sep*sep),vx:2.4*t,fuel:0,phase:'상승 · 결합 비행',pitch:0};
     if(b){
@@ -79,7 +80,24 @@
     const gravity=9.80665*(6371000/(6371000+Math.max(0,s.y)))**2;
     return {capacity,active,vacuum,throttle,thrust,mass,fuel,flow:thrust/(330*9.80665),twr:thrust/(mass*gravity),perEngine:active?thrust/active:0};
   }
-  const api={defaults,plan,sample,terminal,period,engines};
+  // Diagram coordinates, not a propagated ground track. Return arc is planned
+  // to the launch marker; the existing mission model does not solve Earth rotation.
+  function orbitPosition(plan,kind,t){
+    const tau=Math.PI*2, launch=-Math.PI/2, sep=plan.separation;
+    const endAscent=launch+1, deorbit=plan.returnTime-1800;
+    const orbitAngle=time=>endAscent+(time-plan.orbitStart)/period*tau;
+    let angle;
+    if(t<sep)angle=launch+.35*clamp(t/sep,0,1);
+    else if(kind==='booster')angle=launch+.35*(1-clamp((t-sep)/240,0,1));
+    else if(t<plan.orbitStart)angle=launch+.35+.65*(t-sep)/(plan.orbitStart-sep);
+    else if(t<deorbit)angle=orbitAngle(t);
+    else{
+      const from=orbitAngle(deorbit),to=launch+Math.ceil((from-launch)/tau)*tau;
+      angle=from+(to-from)*clamp((t-deorbit)/1800,0,1);
+    }
+    return {angle,altitude:Math.max(0,sample(plan,kind,t).y)};
+  }
+  const api={defaults,plan,sample,terminal,period,engines,orbitPosition};
   if(typeof module!=='undefined') module.exports=api;
   else root.Mission=api;
 })(typeof window!=='undefined'?window:globalThis);

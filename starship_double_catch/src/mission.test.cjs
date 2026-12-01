@@ -1,6 +1,20 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const M=require('./mission.js');
+test('orbit diagram rises from the pad, follows orbit and descends to the pad',()=>{
+ for(const separation of [170,420]){
+  const p=M.plan({separation}),pos=t=>M.orbitPosition(p,'ship',t);
+  assert.equal(pos(0).altitude,0);
+  assert.ok(pos(separation/2).altitude>0);
+  assert.equal(pos(p.orbitStart).altitude,275000);
+  assert.ok(pos(p.orbitStart+100).angle>pos(p.orbitStart).angle);
+  assert.ok(pos(p.returnTime-900).altitude<275000);
+  assert.ok(Math.abs(Math.sin(pos(p.returnTime).angle-pos(0).angle))<1e-10);
+  assert.ok(Math.abs(pos(p.orbitStart-.001).angle-pos(p.orbitStart).angle)<.001);
+  assert.ok(Math.abs(pos(p.returnTime-1800-.001).angle-pos(p.returnTime-1800).angle)<.001);
+  assert.ok(M.orbitPosition(p,'booster',p.boosterStart).altitude<=500.01);
+ }
+});
 test('nominal catches obey position, speed, fuel and thrust constraints',()=>{
  const p=M.plan();
  for(const k of ['booster','ship']){
@@ -23,6 +37,7 @@ test('mission sampling reaches each terminal outcome and resettable deterministi
   assert.equal(M.sample(p,k,start).y,500);
   const s=M.sample(p,k,start+p[k].duration+1);
   assert.equal(s.done,true);assert.equal(s.caught,true);
+  assert.equal(s.vx,0);assert.equal(s.vy,0);assert.equal(s.thrust,0);
  }
  assert.equal(M.plan().ship.final.fuel,p.ship.final.fuel);
  assert.ok(M.plan({payload:60}).ship.final.fuel<p.ship.final.fuel);

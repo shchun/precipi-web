@@ -25,7 +25,31 @@ function drawVehicle(kind,s){const [c,w,h]=fit(kind),ship=kind==='ship',terminal
  $(kind+'Badge').textContent=started?s.phase:'대기';$(kind+'Badge').className=s.done?(s.caught?'good':'bad'):'';const fuel=terminal?s.fuel/1000:kind==='booster'?mission.p.boosterFuel:mission.p.shipFuel;
  $(kind+'Stats').innerHTML=`<span>고도 <b>${s.y>=1000?(s.y/1000).toFixed(1)+' km':Math.max(0,s.y).toFixed(1)+' m'}</b></span><span>수직 <b>${s.vy.toFixed(1)} m/s</b></span><span>${terminal?'정렬 오차':'수평 속도'} <b>${(terminal?s.x:s.vx).toFixed(1)} ${terminal?'m':'m/s'}</b></span><span>${terminal?'잔여 연료':'회수 예산'} <b>${fuel.toFixed(1)} t</b></span>`;
 }
-function drawOrbit(){const [c,w,h]=fit('orbit'),cx=w*.65,cy=h*.5,r=Math.min(h*.30,w*.19);c.fillStyle='#184a64';c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.fill();c.strokeStyle='#43839a';c.lineWidth=2;c.stroke();c.fillStyle='#326f77';for(let i=0;i<5;i++){c.beginPath();c.ellipse(cx+Math.sin(i*3)*r*.5,cy+Math.cos(i*4)*r*.5,r*.26,r*.12,i,0,Math.PI*2);c.fill();}c.strokeStyle='#68e0d066';c.setLineDash([3,6]);c.beginPath();c.arc(cx,cy,r+22,0,Math.PI*2);c.stroke();c.setLineDash([]);const elapsed=Math.max(0,Math.min(t-mission.orbitStart,mission.returnTime-1800-mission.orbitStart)),a=elapsed/M.period*Math.PI*2-Math.PI/2;c.fillStyle='#68e0d0';c.beginPath();c.arc(cx+Math.cos(a)*(r+22),cy+Math.sin(a)*(r+22),5,0,Math.PI*2);c.fill();$('orbits').textContent=(elapsed/M.period).toFixed(2)+' REV';$('return').textContent=`귀환 계획 ${mission.p.hours} h · 주기 ${(M.period/60).toFixed(1)} min`;}
+function drawOrbit(){
+ const [c,w,h]=fit('orbit'),cx=w*.65,cy=h*.5,r=Math.min(h*.28,w*.19),gap=Math.min(38,r*.65);
+ const point=(kind,time)=>{const p=M.orbitPosition(mission,kind,time),radius=r+Math.max(0,p.altitude)/275000*gap;return {x:cx+Math.cos(p.angle)*radius,y:cy+Math.sin(p.angle)*radius};};
+ c.fillStyle='#184a64';c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.fill();c.strokeStyle='#43839a';c.lineWidth=2;c.stroke();
+ c.fillStyle='#326f77';for(let i=0;i<5;i++){c.beginPath();c.ellipse(cx+Math.sin(i*3)*r*.5,cy+Math.cos(i*4)*r*.5,r*.26,r*.12,i,0,Math.PI*2);c.fill();}
+ c.strokeStyle='#68e0d044';c.setLineDash([3,6]);c.beginPath();c.arc(cx,cy,r+gap,0,Math.PI*2);c.stroke();c.setLineDash([]);
+ function path(kind,from,to,color,dashed=false){c.strokeStyle=color;c.lineWidth=dashed?1:2;c.setLineDash(dashed?[3,5]:[]);c.beginPath();for(let i=0;i<=100;i++){const p=point(kind,from+(to-from)*i/100);if(i)c.lineTo(p.x,p.y);else c.moveTo(p.x,p.y);}c.stroke();c.setLineDash([]);}
+ // Planned insertion and return arcs stay faint; flown segments are solid.
+ path('ship',0,mission.orbitStart,'#68e0d055',true);
+ path('ship',mission.returnTime-1800,mission.returnTime,'#ffb77966',true);
+ if(started){
+  path('ship',0,Math.min(t,mission.orbitStart),'#68e0d0');
+  if(t>mission.orbitStart)path('ship',Math.max(mission.orbitStart,Math.min(t,mission.returnTime-1800)-M.period),Math.min(t,mission.returnTime-1800),'#68e0d077');
+  if(t>mission.returnTime-1800)path('ship',mission.returnTime-1800,Math.min(t,mission.returnTime),'#ffb779');
+  if(t>mission.separation)path('booster',mission.separation,Math.min(t,mission.boosterStart),'#a8cfff');
+ }
+ const pad=point('ship',0);c.fillStyle='#f5e8b0';c.fillRect(pad.x-3,pad.y-3,6,6);c.font='11px monospace';c.textAlign='left';c.fillText('STARBASE',pad.x+9,pad.y+3);
+ for(const [kind,color] of [['booster','#a8cfff'],['ship','#68e0d0']]){
+  const p=point(kind,t);c.fillStyle=color;c.beginPath();c.arc(p.x,p.y,kind==='ship'?4:3,0,Math.PI*2);c.fill();
+  if(t>=mission.separation){c.font='11px monospace';c.fillText(kind==='ship'?'S2':'S1',p.x+7,p.y+(kind==='ship'?-6:12));}
+ }
+ const elapsed=Math.max(0,Math.min(t-mission.orbitStart,mission.returnTime-1800-mission.orbitStart));
+ $('orbits').textContent=(elapsed/M.period).toFixed(2)+' REV';
+ $('return').textContent=(!started?'발사 대기':M.sample(mission,'ship',t).phase)+` · 고도 ${(M.sample(mission,'ship',t).y/1000).toFixed(1)} km`;
+}
 function frame(now){const dt=Math.min((now-(last||now))/1000,.1);last=now;
  const requested=Math.round(10**+$('speed').value),slow=$('autoSlow').checked,sep=mission.separation;
  const terminal=(t>=mission.boosterStart&&t<mission.boosterStart+mission.booster.duration)||(t>=mission.returnTime&&t<mission.returnTime+mission.ship.duration);
