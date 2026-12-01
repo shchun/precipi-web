@@ -3,6 +3,15 @@
 //       tags(필터용 카테고리 배열 — 아래 filters의 id와 일치)
 const demos = [
   {
+    icon: "🚀",
+    title: "Starship · 양단 타워 회수 실험실",
+    titleEn: "Starship · Double Catch Lab",
+    desc: "Super Heavy와 Starship의 시간차 타워 포획을 계획합니다. 회수 연료·횡풍·유도 응답을 조절하고 최종 접근을 실험하세요.",
+    descEn: "Plan sequential tower catches for Super Heavy and Starship. Experiment with recovery fuel, crosswind, and terminal guidance.",
+    href: "starship_double_catch/",
+    tags: ["space", "sim"],
+  },
+  {
     icon: "🧸",
     title: "PickDoll · 인형뽑기",
     titleEn: "PickDoll · Claw Machine",
