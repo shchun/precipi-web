@@ -22,22 +22,22 @@
   const keyOf = d => d.href.replace(/\/index\.html$/, '/');
   // URL keys remain stable when the source array is reordered.
   const layout = {
-    'starship_double_catch/':[340,170,'Starship','Starship'], 'pickdoll/':[1130,235,'PickDoll','PickDoll'],
+    'starship_double_catch/':[340,170,'Starship','Starship'], 'pickdoll/':[1130,715,'PickDoll','PickDoll'],
     'fractal_explorer/':[330,680,'프랙탈 탐색기','Fractal Explorer'], 'apks/':[735,240,'Coffigo','Coffigo'],
     'solar-system-sim/':[125,390,'태양계 N-body','Solar System N-body'], 'three-body-random/':[160,490,'랜덤 3체 관찰기','3-Body Observer'],
-    'falcon9_sim_10/':[735,50,'Falcon 9','Falcon 9'], 'elevator-sim/':[1250,490,'엘리베이터','Elevator Simulation'],
-    'hanang_fireworks/':[160,890,'한강 불꽃축제','Han River Fireworks'], 'nebula.html':[565,875,'네뷸라 생각들','Nebula Thoughts'],
-    'scribble/':[875,690,'스크리블','Scribble'], 'deskclock/':[1260,660,'데스크 클락','Desk Clock'],
-    'pomodoro/':[1210,820,'Domado Timer','Domado Timer'], 'Jsongo.html':[915,885,'Jsongo','Jsongo'],
-    'https://jamak.precipi.com/':[1220,940,'자막','Live Captions'], 'https://web-reader-nine.vercel.app/':[1070,565,'웹 리더','Web Reader'],
-    'https://marketplace.visualstudio.com/items?itemName=precipi.precipi-themes':[650,680,'Precipi 테마','Precipi Themes'],
+    'falcon9_sim_10/':[735,50,'Falcon 9','Falcon 9'], 'elevator-sim/':[1320,470,'엘리베이터','Elevator Simulation'],
+    'hanang_fireworks/':[160,890,'한강 불꽃축제','Han River Fireworks'], 'nebula.html':[565,1030,'네뷸라 생각들','Nebula Thoughts'],
+    'scribble/':[840,740,'스크리블','Scribble'], 'deskclock/':[1030,940,'데스크 클락','Desk Clock'],
+    'pomodoro/':[1230,1030,'Domado Timer','Domado Timer'], 'Jsongo.html':[620,940,'Jsongo','Jsongo'],
+    'https://jamak.precipi.com/':[1230,1130,'자막','Live Captions'], 'https://web-reader-nine.vercel.app/':[740,620,'웹 리더','Web Reader'],
+    'https://marketplace.visualstudio.com/items?itemName=precipi.precipi-themes':[620,740,'Precipi 테마','Precipi Themes'],
     'https://github.com/shchun/lotto-machine/releases':[1110,445,'로또 머신','Lotto Machine'],
-    'https://play.google.com/store/apps/details?id=com.precipi.pickdoll':[1050,925,'다뽑아인형','PickDoll · Android']
+    'https://play.google.com/store/apps/details?id=com.precipi.pickdoll':[1130,235,'다뽑아인형','PickDoll · Android']
   };
   const nodes = [];
   function createNode(d, kind = 'project') {
     const i = nodes.length;
-    const c = kind === 'root' ? [735,510] : kind === 'apps' ? [1070,710,'Apps','Apps'] : layout[keyOf(d)] || [400 + i * 35,1000,'',''];
+    const c = kind === 'root' ? [735,510] : kind === 'apps' ? [735,850,'Apps','Apps'] : layout[keyOf(d)] || [400 + i * 35,1000,'',''];
     const el = document.createElement('article');
     el.className = 'node' + (kind === 'root' ? ' hub' : kind === 'apps' ? ' app-hub' : d.preview ? ' major' : '');
     el.dataset.kind = kind;
@@ -140,7 +140,7 @@
     $('map-tip').textContent=selected?count+' · '+t('selectedTip'):t('tip');
     if(!selected)return;
     const n=selected,d=n.d; n.actions.replaceChildren();
-    action(n,n===apps?t('play'):n===lotto?t('release'):t('open'),d.href,d.external,'project_open');
+    action(n,text(d,'openLabel')||(n===apps?t('play'):n===lotto?t('release'):t('open')),d.href,d.external,'project_open');
     if(d.install)action(n,'↓ '+t('install'),d.install,false,'project_install');
     if(d.download)action(n,text(d,'downloadLabel')||'↓ '+t('download'),d.download,true,'project_download');
     const close=document.createElement('button'); close.type='button'; close.className='clear-selection'; close.textContent=t('close'); close.addEventListener('click',e=>{e.stopPropagation();closeDetail(true);}); n.actions.append(close);
@@ -185,17 +185,23 @@
     b.addEventListener('click',()=>{category=id;select(null);document.querySelectorAll('[data-category]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.category===id)));fitAll(true);});$('filters').append(b);
   });
   const portraitPositions={
-    'starship_double_catch/':[205,190],'pickdoll/':[615,190],'apks/':[205,800],'fractal_explorer/':[615,800],
-    'solar-system-sim/':[205,450],'three-body-random/':[205,550],'falcon9_sim_10/':[615,450],'elevator-sim/':[615,550],
-    'https://github.com/shchun/lotto-machine/releases':[615,1180],'https://web-reader-nine.vercel.app/':[205,1180],
-    'https://marketplace.visualstudio.com/items?itemName=precipi.precipi-themes':[205,1280],'scribble/':[615,1280],
-    'hanang_fireworks/':[205,1380],'nebula.html':[205,1480],'deskclock/':[615,1480],
-    'pomodoro/':[615,1580],'Jsongo.html':[205,1580],'https://jamak.precipi.com/':[615,1680],
-    'https://play.google.com/store/apps/details?id=com.precipi.pickdoll':[205,1680]
+    'starship_double_catch/':[205,190],
+    'https://play.google.com/store/apps/details?id=com.precipi.pickdoll':[615,190],
+    'solar-system-sim/':[205,430],'three-body-random/':[205,520],
+    'falcon9_sim_10/':[615,430],'elevator-sim/':[615,520],
+    'apks/':[205,750],'fractal_explorer/':[615,750],
+    'pickdoll/':[205,1290],
+    'https://github.com/shchun/lotto-machine/releases':[615,1110],
+    'https://web-reader-nine.vercel.app/':[615,1190],
+    'deskclock/':[615,1390],'pomodoro/':[615,1480],
+    'https://marketplace.visualstudio.com/items?itemName=precipi.precipi-themes':[205,1550],
+    'scribble/':[615,1570],
+    'hanang_fireworks/':[205,1640],'https://jamak.precipi.com/':[615,1660],
+    'nebula.html':[205,1730],'Jsongo.html':[615,1750]
   };
   function homePosition(n) {
     if(!portraitLayout)return[n.c[0],n.c[1]];
-    if(n===root)return[410,1060];if(n===apps)return[615,1380];
+    if(n===root)return[410,1010];if(n===apps)return[615,1290];
     return portraitPositions[keyOf(n.d)]||[410,1650+n.index*80];
   }
   function positionTargets() {
@@ -211,7 +217,7 @@
         const halfHeight=selected.el.offsetHeight/2;
         n.tx=j%2===0?205:615;
         n.ty=y+(top?-1:1)*(halfHeight+85+Math.floor(j/2)*110);
-      }else{const a=-Math.PI/2+i*2*Math.PI/near.length;n.tx=x+490*Math.cos(a);n.ty=y+305*Math.sin(a);}
+      }else{const a=-Math.PI/2+i*2*Math.PI/near.length;n.tx=x+490*Math.cos(a);n.ty=y+Math.max(305,selected.el.offsetHeight/2+90)*Math.sin(a);}
     });
     rest.forEach((n,i)=>{const a=-Math.PI/2+(i+.38)*2*Math.PI/rest.length;n.tx=x+(portraitLayout?390:610)*Math.cos(a);n.ty=y+(portraitLayout?585:440)*Math.sin(a);});
   }
@@ -239,7 +245,14 @@
     nodes.forEach(n=>{n.el.style.transform=`translate(${(n.x-n.w/2).toFixed(2)}px,${(n.y-n.h/2).toFixed(2)}px)`;});
     links.forEach(l=>{
       const{a,b,el,label}=l;el.setAttribute('x1',a.x);el.setAttribute('y1',a.y);el.setAttribute('x2',b.x);el.setAttribute('y2',b.y);
-      const from=a===selected?a:b,to=a===selected?b:a,fraction=portraitLayout ? .88 : .67;
+      const from=a===selected?a:b,to=a===selected?b:a;
+      let fraction=portraitLayout ? .88 : .67;
+      if(selected&&(a===selected||b===selected)){
+        // Place relationship text beyond the expanded card, including tall app screenshots.
+        const dx=Math.abs(to.x-from.x),dy=Math.abs(to.y-from.y);
+        const exitX=dx?(from.w/2+18)/dx:Infinity,exitY=dy?(from.h/2+18)/dy:Infinity;
+        fraction=Math.min(.9,Math.max(fraction,Math.min(exitX,exitY)+.08));
+      }
       label.style.transform=`translate(${(from.x+(to.x-from.x)*fraction).toFixed(2)}px,${(from.y+(to.y-from.y)*fraction).toFixed(2)}px) translate(-50%,-50%)`;
     });
   }

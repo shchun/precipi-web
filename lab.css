@@ -86,3 +86,10 @@ button:focus-visible,a:focus-visible { outline:2px solid #b85f25; outline-offset
   .breadcrumb { margin-top:0; min-height:24px; font-size:10px; } .footer { padding-top:2px; } .footer a { min-height:25px; } .map-tip { font-size:9px; }
 }
 @media(prefers-reduced-motion:reduce) { .ambient,.satellite { animation:none; } .node,.edge { transition:none; } }
+
+/* Keep the native app's full portrait controls visible when its card is expanded. */
+.node[data-project="https://play.google.com/store/apps/details?id=com.precipi.pickdoll"] .node-shot { object-position:50% 36%; }
+.node[data-project="https://play.google.com/store/apps/details?id=com.precipi.pickdoll"].selected .node-shot { height:330px; object-fit:contain; background:#211622; }
+@media(max-width:650px) and (orientation:portrait) {
+  .node[data-project="https://play.google.com/store/apps/details?id=com.precipi.pickdoll"].selected .node-shot { height:430px; }
+}
