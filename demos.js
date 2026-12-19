@@ -3,6 +3,16 @@
 //       tags(필터용 카테고리 배열 — 아래 filters의 id와 일치)
 const demos = [
   {
+    icon: "🎱",
+    title: "로또 머신",
+    titleEn: "Lotto Machine",
+    desc: "45개 공을 물리로 혼합해 일반 번호 6개와 보너스 1개를 추첨합니다. 공의 충돌과 누적 선택 통계를 확인할 수 있는 Unity 기반 Windows·Android 앱입니다.",
+    descEn: "Mix 45 balls with physics to draw six numbers and a bonus ball. Inspect collision and selection statistics in this Unity app for Windows and Android.",
+    href: "https://github.com/shchun/lotto-machine/releases",
+    external: true,
+    tags: ["sim"],
+  },
+  {
     icon: "🚀",
     title: "Starship · 양단 타워 회수 실험실",
     titleEn: "Starship · Double Catch Lab",

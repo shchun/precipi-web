@@ -1,135 +1,49 @@
-<!DOCTYPE html>
-<html lang="ko" id="html-root">
+<!doctype html>
+<html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Google tag (gtag.js) -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09080d">
+  <meta name="description" content="precipi lab. — 우주, 물리, 아트와 일상 도구를 연결하는 인터랙티브 실험실.">
+  <title>precipi lab. — Interactive experiments</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="lab.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-K7BBKNKZYM"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-K7BBKNKZYM');
   </script>
-  <title>Precipi - Interactive Lab</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css">
+  <script defer src="demos.js"></script>
+  <script defer src="lab.js"></script>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <div class="logo">
-        <div class="logo-badge">
-          <span class="brand">precipi<span class="tld">.com</span></span>
-          <span class="orbit"><span class="orbit-dot"></span></span>
-        </div>
+  <div class="ambient" aria-hidden="true"></div>
+  <main class="lab">
+    <header class="header">
+      <div class="topbar">
+        <h1 class="brand">precipi lab<span>.</span></h1>
+        <div class="header-meta"><span class="project-count" id="project-count"></span><div class="language" role="group" aria-label="Language"><button type="button" data-lang="ko" aria-pressed="true">KO</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
       </div>
-      <p class="tagline" id="tagline">물리 · 우주 · 인터랙션 실험실</p>
-      <button id="lang-toggle" onclick="toggleLang()" style="
-        position:fixed; top:16px; right:16px; z-index:999;
-        padding:6px 14px; border-radius:999px;
-        border:1px solid rgba(255,255,255,0.25);
-        background:rgba(255,255,255,0.12);
-        backdrop-filter:blur(10px);
-        color:rgba(255,255,255,0.88); font-size:13px;
-        font-family:-apple-system,sans-serif; font-weight:600;
-        letter-spacing:.05em; cursor:pointer;
-        transition: background .2s;
-      ">EN</button>
-    </div>
-
-    <div class="demo-filters" id="demo-filters"></div>
-
-    <div class="demos-grid" id="demos-grid"></div>
-
-    <div class="footer-links">
-      <a href="apks/index.html" class="archive-link" id="apk-link">APK 다운로드</a>
-      <a href="archive/index.html" class="archive-link">Archive demos</a>
-      <a href="kaggle/" class="archive-link">Study</a>
-    </div>
-    <div id="deploy-info" style="
-      text-align:center; margin-top:16px; margin-bottom:8px;
-      color:rgba(255,255,255,0.22); font-size:11px;
-      font-family:-apple-system,monospace; letter-spacing:.06em;
-    ">…</div>
-    <script>
-      fetch('https://api.github.com/repos/shchun/precipi-web/commits/main')
-        .then(r => r.json())
-        .then(d => {
-          const sha   = d.sha.slice(0, 7);
-          const date  = new Date(d.commit.author.date);
-          const lang  = localStorage.getItem('lang') || 'ko';
-          const label = lang === 'en' ? 'deployed' : '배포';
-          const fmt   = date.toLocaleString(lang === 'en' ? 'en-US' : 'ko-KR', {
-            year:'numeric', month:'2-digit', day:'2-digit',
-            hour:'2-digit', minute:'2-digit', timeZoneName:'short'
-          });
-          document.getElementById('deploy-info').textContent = `v.${sha} · ${label} ${fmt}`;
-        })
-        .catch(() => {});
-    </script>
-  </div>
-  <script src="demos.js"></script>
-  <script>
-    const I18N = {
-      ko: { tagline: '물리 · 우주 · 인터랙션 실험실', filterAll: '전체', filterInstall: '⬇ 설치 가능' },
-      en: { tagline: 'Physics · Space · Interaction Lab',  filterAll: 'All',  filterInstall: '⬇ Installable' },
-    };
-    // 저장된 언어 → 없으면 브라우저 언어 → 기본 ko
-    const browserLang = (navigator.language || navigator.userLanguage || 'ko').startsWith('ko') ? 'ko' : 'en';
-    let currentLang = localStorage.getItem('lang') || browserLang;
-
-    function applyLang(lang) {
-      currentLang = lang;
-      localStorage.setItem('lang', lang);
-      document.getElementById('html-root').lang = lang;
-      document.getElementById('lang-toggle').textContent = lang === 'ko' ? 'EN' : 'KO';
-      document.getElementById('tagline').textContent = I18N[lang].tagline;
-
-      // 카드 제목/설명 업데이트
-      document.querySelectorAll('[data-demo-idx]').forEach(card => {
-        const d = demos[+card.dataset.demoIdx];
-        card.querySelector('.card-title').textContent = d.icon + ' ' + (lang === 'en' && d.titleEn ? d.titleEn : d.title);
-        card.querySelector('.card-desc').textContent  = lang === 'en' && d.descEn  ? d.descEn  : d.desc;
-      });
-
-      // 필터 버튼 업데이트 (filters 배열의 labelEn 사용)
-      document.querySelectorAll('[data-filter]').forEach(btn => {
-        const id = btn.dataset.filter;
-        const f = typeof filters !== 'undefined' && filters.find(f => f.id === id);
-        if (f) btn.textContent = (lang === 'en' && f.labelEn) ? f.labelEn : f.label;
-      });
-
-      // 설치 버튼 업데이트
-      document.querySelectorAll('[data-install-pill]').forEach(pill => {
-        pill.textContent = lang === 'en' ? '⬇ Install' : '⬇ 설치';
-      });
-
-      // 다운로드(스크린세이버 등) 버튼 업데이트
-      document.querySelectorAll('[data-dl-pill]').forEach((pill, i) => {
-        const d = demos.filter(d => d.download)[i];
-        if (d) pill.textContent = (lang === 'en' && d.downloadLabelEn) ? d.downloadLabelEn : (d.downloadLabel || '⬇ 다운로드');
-      });
-
-      // 푸터 링크 업데이트
-      const apkLink = document.querySelector('a[href="apks/index.html"]');
-      if (apkLink) apkLink.textContent = lang === 'en' ? 'APK Downloads' : 'APK 다운로드';
-      const archiveLink = document.querySelector('a[href="archive/index.html"]');
-      if (archiveLink) archiveLink.textContent = lang === 'en' ? 'Archive demos' : 'Archive demos';
-    }
-
-    function toggleLang() {
-      const next = currentLang === 'ko' ? 'en' : 'ko';
-      applyLang(next);
-      if (window.gtag) gtag('event', 'language_change', {
-        from_lang: currentLang === next ? (next === 'en' ? 'ko' : 'en') : currentLang,
-        to_lang: next,
-      });
-    }
-
-    document.addEventListener('DOMContentLoaded', () => applyLang(currentLang));
-  </script>
+      <div class="toolbar">
+        <nav class="filters" aria-label="프로젝트 분야" id="filters"></nav>
+        <div class="tools"><button type="button" class="control" id="motion" aria-pressed="false"></button><button type="button" class="control" id="reset"></button></div>
+      </div>
+    </header>
+    <section class="stage" id="stage" aria-label="프로젝트 연결 지도" tabindex="0">
+      <div class="world" id="world"><svg class="edges" id="edges" aria-hidden="true"></svg><div id="nodes"></div></div>
+      <div class="map-tools" role="group" aria-label="지도 확대와 이동"><button type="button" id="zoom-out" aria-label="축소">−</button><button type="button" id="fit"></button><button type="button" id="zoom-in" aria-label="확대">+</button></div>
+      <p class="map-tip" id="map-tip"></p>
+      <aside class="detail" id="detail" aria-labelledby="detail-title" hidden>
+        <button type="button" class="detail-close" id="detail-close" aria-label="닫기">×</button>
+        <div class="detail-content"><p class="detail-meta" id="detail-meta"></p><h2 id="detail-title"></h2><p class="detail-desc" id="detail-desc"></p><div class="detail-actions" id="detail-actions"></div></div>
+      </aside>
+      <p class="sr-only" role="status" aria-live="polite" id="status"></p>
+    </section>
+    <footer class="footer"><div class="legend"><span><i></i><span data-copy="featured"></span></span><span><i></i><span data-copy="project"></span></span></div><nav aria-label="추가 페이지"><a href="apks/index.html" data-copy="downloads"></a><a href="archive/index.html">Archive ↗</a><a href="kaggle/">Study ↗</a></nav></footer>
+  </main>
+  <noscript><div class="noscript">JavaScript를 켜면 프로젝트 지도를 볼 수 있습니다. <a href="archive/index.html">Archive</a> · <a href="apks/index.html">Downloads</a> · <a href="https://github.com/shchun/precipi-web">GitHub</a></div></noscript>
 </body>
 </html>
