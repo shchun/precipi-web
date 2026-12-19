@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#09080d">
+  <meta name="theme-color" content="#f8f7f2">
   <meta name="description" content="precipi lab. — 우주, 물리, 아트와 일상 도구를 연결하는 인터랙티브 실험실.">
   <title>precipi lab. — Interactive experiments</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="lab.css?v=light-2">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-K7BBKNKZYM"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -16,8 +16,8 @@
     gtag('js', new Date());
     gtag('config', 'G-K7BBKNKZYM');
   </script>
-  <script defer src="demos.js"></script>
-  <script defer src="lab.js"></script>
+  <script defer src="demos.js?v=light-2"></script>
+  <script defer src="lab.js?v=light-2"></script>
 </head>
 <body>
   <div class="ambient" aria-hidden="true"></div>
@@ -31,18 +31,15 @@
         <nav class="filters" aria-label="프로젝트 분야" id="filters"></nav>
         <div class="tools"><button type="button" class="control" id="motion" aria-pressed="false"></button><button type="button" class="control" id="reset"></button></div>
       </div>
+      <nav class="breadcrumb" aria-label="탐색 경로"><button type="button" id="overview"></button><span id="focus-name"></span></nav>
     </header>
     <section class="stage" id="stage" aria-label="프로젝트 연결 지도" tabindex="0">
-      <div class="world" id="world"><svg class="edges" id="edges" aria-hidden="true"></svg><div id="nodes"></div></div>
+      <div class="world" id="world"><svg class="edges" id="edges" aria-hidden="true"></svg><div id="nodes"></div><div id="relations"></div></div>
       <div class="map-tools" role="group" aria-label="지도 확대와 이동"><button type="button" id="zoom-out" aria-label="축소">−</button><button type="button" id="fit"></button><button type="button" id="zoom-in" aria-label="확대">+</button></div>
       <p class="map-tip" id="map-tip"></p>
-      <aside class="detail" id="detail" aria-labelledby="detail-title" hidden>
-        <button type="button" class="detail-close" id="detail-close" aria-label="닫기">×</button>
-        <div class="detail-content"><p class="detail-meta" id="detail-meta"></p><h2 id="detail-title"></h2><p class="detail-desc" id="detail-desc"></p><div class="detail-actions" id="detail-actions"></div></div>
-      </aside>
       <p class="sr-only" role="status" aria-live="polite" id="status"></p>
     </section>
-    <footer class="footer"><div class="legend"><span><i></i><span data-copy="featured"></span></span><span><i></i><span data-copy="project"></span></span></div><nav aria-label="추가 페이지"><a href="apks/index.html" data-copy="downloads"></a><a href="archive/index.html">Archive ↗</a><a href="kaggle/">Study ↗</a></nav></footer>
+    <footer class="footer"><div class="legend"><span><i></i><span data-copy="featured"></span></span><span><i></i><span data-copy="project"></span></span></div><nav aria-label="추가 페이지"><a class="play-link" href="https://play.google.com/store/apps/developer?id=precipi" target="_blank" rel="noopener noreferrer">Google Play ↗</a><a href="apks/index.html" data-copy="downloads"></a><a href="archive/index.html">Archive ↗</a><a href="kaggle/">Study ↗</a></nav></footer>
   </main>
   <noscript><div class="noscript">JavaScript를 켜면 프로젝트 지도를 볼 수 있습니다. <a href="archive/index.html">Archive</a> · <a href="apks/index.html">Downloads</a> · <a href="https://github.com/shchun/precipi-web">GitHub</a></div></noscript>
 </body>

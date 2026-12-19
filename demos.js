@@ -3,6 +3,21 @@
 //       tags(필터용 카테고리 배열 — 아래 filters의 id와 일치)
 const demos = [
   {
+    icon: "☕",
+    title: "Coffigo",
+    titleEn: "Coffigo",
+    desc: "여러 명이 손가락을 올리면 카운트다운 후 한 명을 뽑아주는 안드로이드 결정 게임입니다. 모임에서 커피 살 사람을 정하고, 네 가지 테마로 즐겨보세요.",
+    descEn: "An Android decision game: place your fingers on the screen and let the countdown choose one person. Pick who buys coffee and play with four visual themes.",
+    href: "apks/index.html",
+    preview: "assets/projects/coffigo.png",
+    previewAlt: "Coffigo의 네 가지 앱 테마",
+    previewAltEn: "Four Coffigo app themes",
+    download: "https://github.com/shchun/precipi-web/releases/download/apks-v1/coffigo_1.0.9.apk",
+    downloadLabel: "↓ Android APK",
+    downloadLabelEn: "↓ Android APK",
+    tags: ["app"],
+  },
+  {
     icon: "🎱",
     title: "로또 머신",
     titleEn: "Lotto Machine",
@@ -10,7 +25,7 @@ const demos = [
     descEn: "Mix 45 balls with physics to draw six numbers and a bonus ball. Inspect collision and selection statistics in this Unity app for Windows and Android.",
     href: "https://github.com/shchun/lotto-machine/releases",
     external: true,
-    tags: ["sim"],
+    tags: ["sim", "app"],
   },
   {
     icon: "🚀",
@@ -19,6 +34,9 @@ const demos = [
     desc: "Super Heavy와 Starship의 시간차 타워 포획을 계획합니다. 회수 연료·횡풍·유도 응답을 조절하고 최종 접근을 실험하세요.",
     descEn: "Plan sequential tower catches for Super Heavy and Starship. Experiment with recovery fuel, crosswind, and terminal guidance.",
     href: "starship_double_catch/",
+    preview: "assets/projects/starship.png",
+    previewAlt: "Starship 실제 비행 시뮬레이션 화면",
+    previewAltEn: "Starship flight simulation screenshot",
     tags: ["space", "sim"],
   },
   {
@@ -28,6 +46,9 @@ const demos = [
     desc: "반짝이는 핑크 인형뽑기에서 집게를 움직이고 회전해 일곱 동물 인형을 모아보세요. 키보드와 터치로 조작하는 MuJoCo 물리 게임입니다.",
     descEn: "Aim, rotate, and grab seven animal plush toys in a sparkling pink claw machine. A MuJoCo physics game with keyboard and touch controls.",
     href: "pickdoll/",
+    preview: "assets/projects/pickdoll.png",
+    previewAlt: "PickDoll 실제 3D 인형뽑기 화면",
+    previewAltEn: "PickDoll 3D claw machine screenshot",
     tags: ["sim"],
   },
 
@@ -65,6 +86,9 @@ const demos = [
     desc: "p5.js로 만든 카오스 프랙탈을 탐색하는 인터랙티브 페이지입니다.",
     descEn: "An interactive p5.js fractal explorer for diving into chaotic fractal patterns.",
     href: "fractal_explorer/index.html",
+    preview: "assets/projects/fractal.png",
+    previewAlt: "프랙탈 탐색기의 만델브로 화면",
+    previewAltEn: "Mandelbrot view in Fractal Explorer",
     tags: ["art"],
   },
   {
@@ -128,7 +152,7 @@ const demos = [
     download: "https://github.com/shchun/precipi-web/releases/download/apks-v1/deskclock-debug.apk",
     downloadLabel: "📱 APK",
     downloadLabelEn: "📱 APK",
-    tags: ["tool"],
+    tags: ["tool", "app"],
   },
   {
     icon: "🍅",
@@ -141,7 +165,7 @@ const demos = [
     download: "https://github.com/shchun/precipi-web/releases/download/apks-v1/pomodoro-debug.apk",
     downloadLabel: "📱 안드로이드 APK",
     downloadLabelEn: "📱 Android APK",
-    tags: ["tool"],
+    tags: ["tool", "app"],
   },
   {
     icon: "🧩",
@@ -179,6 +203,7 @@ const demos = [
 // 필터 버튼 정의. id가 "all"이면 전체, "installable"이면 install 필드가 있는 카드,
 // 그 외에는 demo.tags에 해당 id가 포함된 카드만 보여줍니다.
 const filters = [
+  { id: "app",         label: "앱",          labelEn: "Apps" },
   { id: "all",         label: "전체",        labelEn: "All" },
   { id: "space",       label: "🪐 우주",     labelEn: "🪐 Space" },
   { id: "sim",         label: "⚙️ 시뮬레이션", labelEn: "⚙️ Simulation" },
