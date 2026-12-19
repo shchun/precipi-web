@@ -3,6 +3,16 @@
 //       tags(필터용 카테고리 배열 — 아래 filters의 id와 일치)
 const demos = [
   {
+    icon: "🧸",
+    title: "다뽑아인형",
+    titleEn: "PickDoll · Android",
+    desc: "집게로 인형을 뽑고 도감을 채우는 Android 인형뽑기 게임입니다. Google Play에서 설치해 즐겨보세요.",
+    descEn: "An Android claw machine game. Grab plush toys, fill your collection, and install it from Google Play.",
+    href: "https://play.google.com/store/apps/details?id=com.precipi.pickdoll",
+    external: true,
+    tags: ["app", "sim"],
+  },
+  {
     icon: "☕",
     title: "Coffigo",
     titleEn: "Coffigo",

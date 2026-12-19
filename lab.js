@@ -31,7 +31,8 @@
     'pomodoro/':[1210,820,'Domado Timer','Domado Timer'], 'Jsongo.html':[915,885,'Jsongo','Jsongo'],
     'https://jamak.precipi.com/':[1220,940,'자막','Live Captions'], 'https://web-reader-nine.vercel.app/':[1070,565,'웹 리더','Web Reader'],
     'https://marketplace.visualstudio.com/items?itemName=precipi.precipi-themes':[650,680,'Precipi 테마','Precipi Themes'],
-    'https://github.com/shchun/lotto-machine/releases':[1110,445,'로또 머신','Lotto Machine']
+    'https://github.com/shchun/lotto-machine/releases':[1110,445,'로또 머신','Lotto Machine'],
+    'https://play.google.com/store/apps/details?id=com.precipi.pickdoll':[1050,925,'다뽑아인형','PickDoll · Android']
   };
   const nodes = [];
   function createNode(d, kind = 'project') {
@@ -97,6 +98,9 @@
   nodes.filter(n=>n.kind==='project'&&n.d.tags.includes('tool')).forEach(n=>connect(scribble,n,'브라우저 도구','Browser tools'));
   connect(find('deskclock/'),find('pomodoro/'),'시간 도구','Time tools');
   connect(find('https://jamak.precipi.com/'),find('https://web-reader-nine.vercel.app/'),'읽기 · 언어','Reading / language');
+  const pickdollApp=find('https://play.google.com/store/apps/details?id=com.precipi.pickdoll');
+  connect(apps,pickdollApp,'인형뽑기 게임','Claw machine game');
+  connect(pickdollApp,pickdoll,'웹 프로토타입','Web prototype');
   connect(apps,coffigo,'결정 게임','Decision game'); connect(apps,find('pomodoro/'),'집중 도구','Focus tool'); connect(apps,find('deskclock/'),'탁상시계','Desk clock'); connect(apps,lotto,'물리 추첨기','Physics draw');
   connect(coffigo,pickdoll,'터치 인터랙션','Touch interaction'); connect(coffigo,lotto,'랜덤 선택','Random selection'); connect(coffigo,themes,'테마 · 색상','Themes / color');
   nodes.filter(n=>n.kind==='project'&&!links.some(l=>l.a===n||l.b===n)).forEach(n=>connect(n,n.d.tags.includes('app')?apps:n.d.tags.includes('tool')?scribble:n.d.tags.includes('art')?fractal:starship,'관련 프로젝트','Related project'));
@@ -186,7 +190,8 @@
     'https://github.com/shchun/lotto-machine/releases':[615,1180],'https://web-reader-nine.vercel.app/':[205,1180],
     'https://marketplace.visualstudio.com/items?itemName=precipi.precipi-themes':[205,1280],'scribble/':[615,1280],
     'hanang_fireworks/':[205,1380],'nebula.html':[205,1480],'deskclock/':[615,1480],
-    'pomodoro/':[615,1580],'Jsongo.html':[205,1580],'https://jamak.precipi.com/':[615,1680]
+    'pomodoro/':[615,1580],'Jsongo.html':[205,1580],'https://jamak.precipi.com/':[615,1680],
+    'https://play.google.com/store/apps/details?id=com.precipi.pickdoll':[205,1680]
   };
   function homePosition(n) {
     if(!portraitLayout)return[n.c[0],n.c[1]];

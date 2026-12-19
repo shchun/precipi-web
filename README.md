@@ -21,7 +21,7 @@ Precipi Web은 다양한 웹 기술을 활용한 인터랙티브 데모들의 �
 - 프로젝트 제목·설명·링크와 설치/다운로드 정보의 원본은 `demos.js`입니다. 한국어와 영어를 함께 등록합니다. 언어와 움직임 설정은 브라우저에 저장됩니다.
 - `lab.js`의 `layout`은 URL 기준으로 축약 제목과 초기 위치를 정의합니다. `demos.js`에 `preview`가 있는 대표작(레벨 1)은 실제 실행 화면과 설명을 표시하고 나머지 노드는 제목만 표시합니다. 선택하면 카드가 중앙에서 커지고 관련 프로젝트가 가까이 모이며, 카드 안에 상세 설명·프로젝트 링크·설치/다운로드 링크가 열립니다.
 - `assets/projects/`는 실제 실행 화면 캡처입니다. Starship·PickDoll·프랙탈은 웹 프로젝트를 실행해 캡처했고 Coffigo는 앱 저장소의 테마 미리보기 화면입니다. `previewAlt`/`previewAltEn`으로 대체 텍스트를 제공합니다.
-- Apps 허브는 Coffigo·Domado Timer·Desk Clock·로또 머신을 모으며, 프로젝트 개수에 포함하지 않습니다. 허브의 주요 버튼과 페이지 하단의 Google Play 링크는 [precipi 개발자 계정](https://play.google.com/store/apps/developer?id=precipi)으로 연결됩니다. 앱 필터는 `app` 태그를 사용합니다.
+- Apps 허브는 Coffigo·Domado Timer·Desk Clock·로또 머신·다뽑아인형을 모으며, 프로젝트 개수에 포함하지 않습니다. 허브의 주요 버튼과 페이지 하단의 Google Play 링크는 [precipi 개발자 계정](https://play.google.com/store/apps/developer?id=precipi)으로 연결됩니다. 앱 필터는 `app` 태그를 사용합니다.
 - 연결은 우주·물리·아트·도구·앱 관계를 나타냅니다. 새 프로젝트는 분류에 맞는 노드에 자동 연결되며, 필요하면 `connect()`로 관계를 추가합니다. 관계 설명은 한국어와 영어를 함께 등록하며, 선택하면 선 위에 표시됩니다.
 - 로또 머신은 Unity Windows·Android 앱이므로 웹 실행 대신 [GitHub Releases](https://github.com/shchun/lotto-machine/releases)로 연결됩니다.
 - 휴대폰 세로 화면은 별도 배치와 큰 글자를 사용합니다. 배경 드래그로 이동, 휠/핀치와 +/−로 확대·축소, 전체 보기로 지도 맞춤이 가능합니다. 키보드 Tab으로 프로젝트를 선택하고 Enter로 상세를 열 수 있습니다. 지도에 초점을 두면 화살표로 이동, Home으로 전체 보기, Escape로 상세 닫기가 가능합니다.
@@ -29,6 +29,10 @@ Precipi Web은 다양한 웹 기술을 활용한 인터랙티브 데모들의 �
 - 기존 `style.css`는 `personal.html`에서도 사용하므로 홈 리뉴얼과 분리해 유지합니다.
 
 ## 주요 데모
+
+### 🧸 다뽑아인형 · Android
+- 집게로 인형을 뽑아 도감을 채우는 Android 게임입니다. [Google Play에서 설치](https://play.google.com/store/apps/details?id=com.precipi.pickdoll).
+- Apps 허브에 연결되며, 아래 웹용 PickDoll 프로토타입과 별도 노드로 구분합니다.
 
 ### ☕ Coffigo
 - 여러 명이 손가락을 올리면 카운트다운 후 한 명을 뽑아주는 Android 결정 게임입니다.
