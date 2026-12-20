@@ -3,6 +3,19 @@
 //       tags(필터용 카테고리 배열 — 아래 filters의 id와 일치)
 const demos = [
   {
+    icon: "👀",
+    title: "Eyes · VS Code 확장",
+    titleEn: "Eyes · VS Code Extension",
+    desc: "VS Code에 작은 눈을 띄우는 확장입니다. Eyes 뷰 안에서는 마우스를, 그 밖에서는 에디터의 텍스트 커서를 바라봅니다. 자연스럽게 깜빡이고 클릭하면 놀라는 반응을 보여줍니다.",
+    descEn: "A playful pair of eyes for VS Code. They follow the mouse inside the Eyes view and look toward the editor caret elsewhere, with spontaneous blinks and a surprised reaction on click.",
+    href: "https://marketplace.visualstudio.com/items?itemName=precipi.eyes",
+    openLabel: "Marketplace에서 설치 ↗",
+    openLabelEn: "Install from Marketplace ↗",
+    external: true,
+    platform: "VS CODE EXTENSION",
+    tags: ["tool", "art"],
+  },
+  {
     icon: "🧸",
     title: "다뽑아인형",
     titleEn: "PickDoll · Android",
@@ -153,6 +166,7 @@ const demos = [
     desc: "VS Code용 색상 테마 모음입니다. 신스웨이브·솔라·에메랄드 3개 색 계열을 라이트/다크로 담은 6종 테마.",
     descEn: "A collection of VS Code color themes — 6 themes across 3 families (Synthwave / Solar / Emerald), each in light & dark.",
     href: "https://marketplace.visualstudio.com/items?itemName=precipi.precipi-themes",
+    platform: "VS CODE THEME",
     external: true,
     tags: ["art", "tool"],
   },

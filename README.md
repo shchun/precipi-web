@@ -30,6 +30,10 @@ Precipi Web은 다양한 웹 기술을 활용한 인터랙티브 데모들의 �
 
 ## 주요 데모
 
+### 👀 Eyes · VS Code 확장
+- Eyes 뷰 안의 마우스와 에디터의 텍스트 커서를 바라보며, 눈 깜빡임과 클릭 반응을 보여주는 확장입니다.
+- [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=precipi.eyes)로 연결되며, 도구·아트 필터에서 볼 수 있습니다. 그래프에서 Precipi 테마와 연결됩니다.
+
 ### 🧸 다뽑아인형 · Android
 - 집게로 인형을 뽑아 도감을 채우는 Android 게임입니다. [Google Play에서 설치](https://play.google.com/store/apps/details?id=com.precipi.pickdoll).
 - 실제 앱 화면이 있는 대표작 카드로 표시합니다. 선택하면 세로 플레이 화면 전체와 Google Play 설치 버튼이 열립니다. Apps 허브에 연결되며, 아래 웹용 PickDoll 프로토타입과 별도 노드로 구분합니다.

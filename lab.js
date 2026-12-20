@@ -31,6 +31,7 @@
     'pomodoro/':[1230,1030,'Domado Timer','Domado Timer'], 'Jsongo.html':[620,940,'Jsongo','Jsongo'],
     'https://jamak.precipi.com/':[1230,1130,'자막','Live Captions'], 'https://web-reader-nine.vercel.app/':[740,620,'웹 리더','Web Reader'],
     'https://marketplace.visualstudio.com/items?itemName=precipi.precipi-themes':[620,740,'Precipi 테마','Precipi Themes'],
+    'https://marketplace.visualstudio.com/items?itemName=precipi.eyes':[470,900,'Eyes · VS Code','Eyes · VS Code'],
     'https://github.com/shchun/lotto-machine/releases':[1110,445,'로또 머신','Lotto Machine'],
     'https://play.google.com/store/apps/details?id=com.precipi.pickdoll':[1130,235,'다뽑아인형','PickDoll · Android']
   };
@@ -93,9 +94,11 @@
   const lotto=find('https://github.com/shchun/lotto-machine/releases'), elevator=find('elevator-sim/');
   connect(pickdoll,lotto,'충돌 · 물리','Collision physics'); connect(pickdoll,elevator,'물리 시뮬레이션','Physics'); connect(lotto,elevator,'물리 시뮬레이션','Physics');
   connect(fractal,find('hanang_fireworks/'),'인터랙티브 아트','Interactive art'); connect(fractal,find('nebula.html'),'생성형 비주얼','Generative visuals');
-  const themes=nodes.find(n=>n.d?.href.includes('marketplace.visualstudio.com'));
+  const themes=find('https://marketplace.visualstudio.com/items?itemName=precipi.precipi-themes');
+  const eyes=find('https://marketplace.visualstudio.com/items?itemName=precipi.eyes');
+  connect(eyes,themes,'VS Code 확장','VS Code extensions');
   connect(fractal,themes,'색상 · 패턴','Color / pattern'); connect(themes,scribble,'만들기 도구','Creative tools');
-  nodes.filter(n=>n.kind==='project'&&n.d.tags.includes('tool')).forEach(n=>connect(scribble,n,'브라우저 도구','Browser tools'));
+  nodes.filter(n=>n.kind==='project'&&n!==eyes&&n.d.tags.includes('tool')).forEach(n=>connect(scribble,n,'브라우저 도구','Browser tools'));
   connect(find('deskclock/'),find('pomodoro/'),'시간 도구','Time tools');
   connect(find('https://jamak.precipi.com/'),find('https://web-reader-nine.vercel.app/'),'읽기 · 언어','Reading / language');
   const pickdollApp=find('https://play.google.com/store/apps/details?id=com.precipi.pickdoll');
@@ -167,7 +170,7 @@
     nodes.forEach(n=>{
       n.el.querySelector('.node-title').textContent=shortTitle(n);
       n.el.querySelector('.node-desc').textContent=n.d?text(n.d,'desc'):'';
-      n.el.querySelector('.node-meta').textContent=n===apps?'APPS COLLECTION · GOOGLE PLAY':n.d?(n.d.tags.includes('app')?'APP':'WEB')+(n.d.preview?' · ACTUAL SCREEN':'')+' · '+n.d.tags.join(' / ').toUpperCase():'';
+      n.el.querySelector('.node-meta').textContent=n===apps?'APPS COLLECTION · GOOGLE PLAY':n.d?(n.d.platform||(n.d.tags.includes('app')?'APP':'WEB'))+(n.d.preview?' · ACTUAL SCREEN':'')+' · '+n.d.tags.join(' / ').toUpperCase():'';
       n.button.setAttribute('aria-label',n.d?shortTitle(n)+' — '+t('showDetails'):lang==='ko'?'precipi lab. — 전체 지도':'precipi lab. — Overview');
       const img=n.el.querySelector('img'); if(img)img.alt=text(n.d,'previewAlt')||shortTitle(n);
     });
@@ -195,6 +198,7 @@
     'https://web-reader-nine.vercel.app/':[615,1190],
     'deskclock/':[615,1390],'pomodoro/':[615,1480],
     'https://marketplace.visualstudio.com/items?itemName=precipi.precipi-themes':[205,1550],
+    'https://marketplace.visualstudio.com/items?itemName=precipi.eyes':[205,1060],
     'scribble/':[615,1570],
     'hanang_fireworks/':[205,1640],'https://jamak.precipi.com/':[615,1660],
     'nebula.html':[205,1730],'Jsongo.html':[615,1750]
