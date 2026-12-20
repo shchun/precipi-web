@@ -198,7 +198,7 @@
     'https://web-reader-nine.vercel.app/':[615,1190],
     'deskclock/':[615,1390],'pomodoro/':[615,1480],
     'https://marketplace.visualstudio.com/items?itemName=precipi.precipi-themes':[205,1550],
-    'https://marketplace.visualstudio.com/items?itemName=precipi.eyes':[205,1060],
+    'https://marketplace.visualstudio.com/items?itemName=precipi.eyes':[145,1060],
     'scribble/':[615,1570],
     'hanang_fireworks/':[205,1640],'https://jamak.precipi.com/':[615,1660],
     'nebula.html':[205,1730],'Jsongo.html':[615,1750]
